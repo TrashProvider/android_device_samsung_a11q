@@ -1,5 +1,5 @@
 # ConfigFS USB configuration for SDM450 (7000000.dwc3) on Linux 4.19
-# Supplements /etc/init.rc (which already handles configfs adb, sideload, fastboot)
+# Supplements /system/etc/init/hw/init.rc (which already handles configfs adb, sideload, fastboot)
 # by setting UDC controller and adding MTP / MTP+ADB + f2 cleanup.
 
 on init

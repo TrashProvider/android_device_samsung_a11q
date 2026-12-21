@@ -1,7 +1,6 @@
-# Recovery init script for Samsung Galaxy A11 (a11q / SDM450 / Ported 4.19 kernel)
+# Recovery init script for Samsung Galaxy A11 (a11q / SDM450 / Kernel 4.19)
 
 on init
-    export LD_LIBRARY_PATH /vendor/lib:/vendor/lib/hw:/system/lib
     write /sys/class/leds/lcd-backlight/brightness 128
 
 on fs
@@ -28,6 +27,7 @@ on post-fs
     # Set RLIMIT_MEMLOCK to 64MB (required by qseecomd)
     setrlimit 8 67108864 67108864
     start vendor.qseecomd
+    start health-hal-2-1
 
 on property:ro.crypto.state=encrypted
     start prepdecrypt
@@ -41,6 +41,12 @@ on property:twrp.decrypt.done=true
     stop vendor.gatekeeper-1-0
     stop vendor.qseecomd
 
+service health-hal-2-1 /system/bin/android.hardware.health@2.1-service
+    user root
+    group root
+    disabled
+    seclabel u:r:recovery:s0
+
 service prepdecrypt /system/bin/prepdecrypt.sh
     user root
     group root
@@ -52,19 +58,19 @@ service vendor.qseecomd /vendor/bin/qseecomd
     user root
     group root
     disabled
-    setenv LD_LIBRARY_PATH /vendor/lib:/vendor/lib/hw:/system/lib
+    setenv LD_LIBRARY_PATH /system/lib:/vendor/lib:/vendor/lib/hw
     seclabel u:r:recovery:s0
 
 service vendor.keymaster-4-0 /vendor/bin/hw/android.hardware.keymaster@4.0-service-qti
     user root
     group root
     disabled
-    setenv LD_LIBRARY_PATH /vendor/lib:/vendor/lib/hw:/system/lib
+    setenv LD_LIBRARY_PATH /system/lib:/vendor/lib:/vendor/lib/hw
     seclabel u:r:recovery:s0
 
 service vendor.gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti
     user root
     group root
     disabled
-    setenv LD_LIBRARY_PATH /vendor/lib:/vendor/lib/hw:/system/lib
+    setenv LD_LIBRARY_PATH /system/lib:/vendor/lib:/vendor/lib/hw
     seclabel u:r:recovery:s0
