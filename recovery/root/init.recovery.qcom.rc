@@ -1,0 +1,70 @@
+# Recovery init script for Samsung Galaxy A11 (a11q / SDM450 / Ported 4.19 kernel)
+
+on init
+    export LD_LIBRARY_PATH /vendor/lib:/vendor/lib/hw:/system/lib
+    write /sys/class/leds/lcd-backlight/brightness 128
+
+on fs
+    wait /dev/block/platform/soc/${ro.boot.bootdevice}
+    symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+
+    # Mount TrustZone firmware (apnhlos -> /vendor/firmware_mnt)
+    mkdir /vendor/firmware_mnt 0771 system system
+    mount vfat /dev/block/bootdevice/by-name/apnhlos /vendor/firmware_mnt ro shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337
+    symlink /vendor/firmware_mnt /firmware
+
+    # Mount persist for QSEECOM / RPMB GP data
+    mkdir /mnt/vendor/persist 0771 system system
+    mount ext4 /dev/block/bootdevice/by-name/persist /mnt/vendor/persist rw noatime nosuid nodev
+    symlink /mnt/vendor/persist /persist
+
+    # Ensure TEE / ION device permissions
+    chmod 0660 /dev/qseecom
+    chown system drmrpc /dev/qseecom
+    chmod 0664 /dev/ion
+    chown system system /dev/ion
+
+on post-fs
+    # Set RLIMIT_MEMLOCK to 64MB (required by qseecomd)
+    setrlimit 8 67108864 67108864
+    start vendor.qseecomd
+
+on property:ro.crypto.state=encrypted
+    start prepdecrypt
+
+on property:crypto.ready=1 && property:vendor.sys.listeners.registered=true
+    start vendor.keymaster-4-0
+    start vendor.gatekeeper-1-0
+
+on property:twrp.decrypt.done=true
+    stop vendor.keymaster-4-0
+    stop vendor.gatekeeper-1-0
+    stop vendor.qseecomd
+
+service prepdecrypt /system/bin/prepdecrypt.sh
+    user root
+    group root
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0
+
+service vendor.qseecomd /vendor/bin/qseecomd
+    user root
+    group root
+    disabled
+    setenv LD_LIBRARY_PATH /vendor/lib:/vendor/lib/hw:/system/lib
+    seclabel u:r:recovery:s0
+
+service vendor.keymaster-4-0 /vendor/bin/hw/android.hardware.keymaster@4.0-service-qti
+    user root
+    group root
+    disabled
+    setenv LD_LIBRARY_PATH /vendor/lib:/vendor/lib/hw:/system/lib
+    seclabel u:r:recovery:s0
+
+service vendor.gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti
+    user root
+    group root
+    disabled
+    setenv LD_LIBRARY_PATH /vendor/lib:/vendor/lib/hw:/system/lib
+    seclabel u:r:recovery:s0
