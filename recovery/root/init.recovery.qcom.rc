@@ -6,6 +6,7 @@ on init
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+    install_keyring
 
     # Mount TrustZone firmware (apnhlos -> /vendor/firmware_mnt)
     mkdir /vendor/firmware_mnt 0771 system system
