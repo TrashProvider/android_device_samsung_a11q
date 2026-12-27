@@ -36,7 +36,6 @@ vendor.audio.feature.snd_mon.enable=true
 vendor.audio.feature.compr_cap.enable=false
 vendor.audio.feature.hifi_audio.enable=true
 vendor.audio.feature.hdmi_edid.enable=true
-endor.audio.feature.spkr_prot.enable=true
 vendor.audio.feature.dsm_feedback.enable=false
 vendor.audio.feature.ssrec.enable=true
 vendor.audio.feature.compr_voip.enable=true
@@ -75,7 +74,7 @@ vendor.audio.feature.multi_voice_session.enable=true
 vendor.audio.feature.incall_music.enable=true
 
 # Bluetooth
-bluetooth.device.default_name=Galaxy M11
+bluetooth.device.default_name=Galaxy A11
 bluetooth.profile.asha.central.enabled?=true
 bluetooth.profile.a2dp.source.enabled?=true
 bluetooth.profile.avrcp.target.enabled?=true
@@ -157,6 +156,6 @@ ro.af.client_heap_size_kbyte=7168
 vendor.mediacodec.binder.size=6
 ro.vendor.cam.name=HS70
 ro.vendor.fingerprintUI=1
-ro.vendor.hq.project.name=HS71
+ro.vendor.hq.project.name=HS70
 vendor.hw.fm.init=0
 ro.camera.notify_nfc=1

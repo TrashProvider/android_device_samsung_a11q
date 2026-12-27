@@ -52,14 +52,7 @@
          config to 7. -->
     <integer name="config_deviceHardwareWakeKeys">64</integer>
 
-    <!-- Whether device needs to wait for Qualcomm MPCTL service to start
-         before setting power profiles on boot. -->
-    <bool name="config_waitForMpctlOnBoot">true</bool>
-
     <bool name="config_haveHigherAspectRatioScreen">true</bool>
-
-    <!-- Whether device has a notch -->
-    <bool name="config_haveNotch">true</bool>
 
     <!-- Defines the actions shown in advanced reboot submenu -->
     <string-array name="config_restartActionsList">

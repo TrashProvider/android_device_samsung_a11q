@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-DEVICE_PATH := device/samsung/m11q
+DEVICE_PATH := device/samsung/a11q
 BUILD_TOP := $(shell pwd)
 
 # Architecture
@@ -216,7 +216,7 @@ TARGET_COPY_OUT_PRODUCT := product
 TARGET_COPY_OUT_ODM := odm
 
 # Assert
-TARGET_OTA_ASSERT_DEVICE := a11q,m11q,sdm450
+TARGET_OTA_ASSERT_DEVICE := a11q,a11qnsxx,SM-A115F
 
 # Protobuf
 PROTOBUF_SUPPORTED := true
@@ -271,4 +271,4 @@ WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # Inherit the proprietary files
--include vendor/samsung/m11q/BoardConfigVendor.mk
+-include vendor/samsung/a11q/BoardConfigVendor.mk

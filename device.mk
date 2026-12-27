@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-LOCAL_PATH := device/samsung/m11q
+LOCAL_PATH := device/samsung/a11q
 
 # Add common definitions for Qualcomm
 $(call inherit-product, hardware/qcom-caf/common/common.mk)
@@ -25,8 +25,7 @@ DEVICE_PACKAGE_OVERLAYS += \
 PRODUCT_ENFORCE_RRO_TARGETS += *
 
 PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += \
-    $(LOCAL_PATH)/overlay-lineage/lineage-sdk \
-    $(LOCAL_PATH)/overlay-lineage/packages/apps/Updater
+    $(LOCAL_PATH)/overlay-lineage/lineage-sdk
 
 # AAPT
 PRODUCT_AAPT_CONFIG := normal
@@ -124,7 +123,7 @@ PRODUCT_COPY_FILES += \
 
 # Audio
 PRODUCT_PACKAGES += \
-    android.hardware.audio@6.0-impl.m11q \
+    android.hardware.audio@6.0-impl.a11q \
     android.hardware.audio.service \
     android.hardware.audio.effect@6.0-impl \
     audio.r_submix.default \
@@ -266,7 +265,7 @@ PRODUCT_PACKAGES += \
 
 # Power
 PRODUCT_PACKAGES += \
-    android.hardware.power-service-qti-m11q \
+    android.hardware.power-service-qti-a11q \
     android.hardware.power@1.2.vendor \
     vendor.qti.hardware.perf@2.2.vendor
 
@@ -437,4 +436,4 @@ PRODUCT_PROPERTY_OVERRIDES += \
 	persist.sys.usb.config=adb
 
 # Call the proprietary setup
-$(call inherit-product, vendor/samsung/m11q/m11q-vendor.mk)
+$(call inherit-product, vendor/samsung/a11q/a11q-vendor.mk)

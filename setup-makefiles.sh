@@ -8,7 +8,7 @@
 
 set -e
 
-DEVICE=m11q
+DEVICE=a11q
 VENDOR=samsung
 
 # Load extract_utils and do some sanity checks

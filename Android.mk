@@ -15,7 +15,7 @@
 
 LOCAL_PATH := $(call my-dir)
 
-ifeq ($(TARGET_DEVICE),m11q)
+ifeq ($(TARGET_DEVICE),a11q)
 
 include $(call all-makefiles-under,$(LOCAL_PATH))
 
