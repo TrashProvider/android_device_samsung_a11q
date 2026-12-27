@@ -15,7 +15,6 @@ type imei_efs_file, file_type, mlstrustedobject;
 type iss_efs_file, file_type;
 type kpm_efs_file, file_type;
 type mb_po_efs_file, file_type;
-type nfc_efs_file, file_type;
 type nv_core_efs_file, file_type;
 type otadm_efs_file, file_type;
 type pdp_efs_file, file_type;

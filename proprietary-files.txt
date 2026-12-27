@@ -2664,14 +2664,6 @@ vendor/lib/libscalar.so
 vendor/lib64/libscalar.so
 
 # ESE
-vendor/bin/hw/vendor.qti.esepowermanager@1.1-service
-vendor/etc/init/vendor.qti.esepowermanager@1.1-service.rc
-vendor/lib/hw/vendor.qti.esepowermanager@1.1-impl.so
-vendor/lib/vendor.qti.esepowermanager@1.0.so
-vendor/lib/vendor.qti.esepowermanager@1.1.so
-vendor/lib64/hw/vendor.qti.esepowermanager@1.1-impl.so
-vendor/lib64/vendor.qti.esepowermanager@1.0.so
-vendor/lib64/vendor.qti.esepowermanager@1.1.so
 
 # FM
 vendor/bin/fm_qsoc_patches
@@ -2703,19 +2695,7 @@ vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service
 vendor/etc/init/android.hardware.biometrics.fingerprint@2.1-service.rc
 -vendor/etc/vintf/manifest/android.hardware.biometrics.fingerprint@2.1-service.xml
 
-# NFC - 32-bit (m11q)
-vendor/bin/hw/android.hardware.nfc@1.1-service
-vendor/etc/init/nxp.android.hardware.nfc@1.1-service.rc
-vendor/firmware/nfc/libpn553_fw.so
-vendor/etc/init/init.nfc.samsung.rc
-vendor/etc/init/init.nfc.vendor.rc
-vendor/etc/nfc/libnfc-nxp_RF.conf
-vendor/etc/libnfc-nci.conf
-vendor/etc/libnfc-nxp.conf
 vendor/lib/libpn553_fw.so
-vendor/lib/nfc_nci_nxp.so
-vendor/lib/vendor.nxp.nxpnfc@1.0.so
-vendor/lib/vendor.nxp.nxpnfc@1.1.so
 
 # Firmware
 etc/firmware/ice40.bin:vendor/firmware/ice40.bin

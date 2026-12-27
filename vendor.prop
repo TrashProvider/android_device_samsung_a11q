@@ -144,7 +144,6 @@ persist.vendor.sensor.hw.binder.size=8
 
 # Misc
 vendor.vidc.disable.split.mode=1
-ro.hardware.nfc_nci=nqx.default
 dalvik.vm.lockprof.threshold=500
 ro.vendor.extension_library=libqti-perfd-client.so
 af.fast_track_multiplier=1
@@ -158,4 +157,3 @@ ro.vendor.cam.name=HS70
 ro.vendor.fingerprintUI=1
 ro.vendor.hq.project.name=HS70
 vendor.hw.fm.init=0
-ro.camera.notify_nfc=1
