@@ -1,3 +1,4 @@
 allow fsck self:capability kill;
 allow fsck efs_block_device:blk_file rw_file_perms;
 allow fsck sec_efs_block_device:blk_file rw_file_perms;
+allow fsck sysfs_devices_block:file r_file_perms;
