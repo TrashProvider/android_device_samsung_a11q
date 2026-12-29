@@ -68,7 +68,6 @@ on post-fs
     wait_for_prop vendor.sys.listeners.registered true
 
 on post-fs-data
-    mkdir /data/tombstones 0771 system system
     mkdir /tombstones/modem 0771 system system
     mkdir /tombstones/lpass 0771 system system
     mkdir /tombstones/wcnss 0771 system system
@@ -78,11 +77,14 @@ on post-fs-data
     mkdir /data/misc/dts 0770 media audio
     mkdir /data/vendor/hbtp 0750 system system
     mkdir /data/system/silead 0770 system system
+    mkdir /data/vendor/silead 0770 system system
 
 #HS70 code for HS70-26/HS70-161 by zhuqiang at 2019/10/11 start
 #Create folder for fingerprint
     mkdir /data/vendor/focaltech 0770 system system
     restorecon /data/vendor/focaltech
+    mkdir /data/vendor/cdfinger 0770 system system
+    restorecon_recursive /data/vendor/cdfinger
 #HS70 code for HS70-26/HS70-161 by zhuqiang at 2019/10/11 end
 
 on early-boot
@@ -152,6 +154,9 @@ service qrngp /system/bin/qrngp -f
 on property:vendor.audio.spkflag=true
     write /sys/bus/i2c/drivers/aw882xx_smartpa/2-0034/calibration ${vendor.audio.spkcal}
 # HS70-24 aw read cal value by xuyuqing at 2019/11/04 end
+
+on property:vendor.hw.fm.mode=*
+    start vendor.fm
 
 on property:sys.boot_completed=1
    start qrngp

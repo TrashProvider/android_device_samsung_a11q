@@ -166,6 +166,7 @@
 /dev/esfp0                                                                               u:object_r:fingerprint_device:s0
 /data/vendor/focaltech(/.*)?                                                             u:object_r:vendor_fingerprint_data_file:s0
 /data/vendor/cdfinger(/.*)?                                                              u:object_r:vendor_fingerprint_data_file:s0
+/data/vendor/silead(/.*)?                                                                u:object_r:vendor_fingerprint_data_file:s0
 /data/vendor/secradio(/.*)?                                                              u:object_r:secradio_vendor_data_file:s0
 /(vendor|system/vendor)/bin/secril_config_svc                                            u:object_r:rild_exec:s0
 /(vendor|system/vendor)/bin/btcoex_cont_config                                           u:object_r:wcnss_service_exec:s0
