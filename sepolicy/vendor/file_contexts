@@ -9,6 +9,9 @@
 /dev/block/platform/soc/7824900\.sdhci/by-name/dsp			u:object_r:dsp_block_device:s0
 /dev/block/platform/soc/7824900\.sdhci/by-name/dtbo			u:object_r:boot_block_device:s0
 /dev/block/platform/soc/7824900\.sdhci/by-name/efs			u:object_r:efs_block_device:s0
+/dev/block/platform/soc/7824900\.sdhci/by-name/keydata		u:object_r:efs_block_device:s0
+/dev/block/platform/soc/7824900\.sdhci/by-name/keyrefuge	u:object_r:efs_block_device:s0
+/dev/block/platform/soc/7824900\.sdhci/by-name/omr			u:object_r:efs_block_device:s0
 /dev/block/platform/soc/7824900\.sdhci/by-name/hideen		u:object_r:hidden_block_device:s0
 /dev/block/platform/soc/7824900\.sdhci/by-name/param		u:object_r:param_block_device:s0
 /dev/block/platform/soc/7824900\.sdhci/by-name/persistent	u:object_r:frp_block_device:s0
@@ -163,3 +166,6 @@
 /dev/esfp0                                                                               u:object_r:fingerprint_device:s0
 /data/vendor/focaltech(/.*)?                                                             u:object_r:vendor_fingerprint_data_file:s0
 /data/vendor/cdfinger(/.*)?                                                              u:object_r:vendor_fingerprint_data_file:s0
+/data/vendor/secradio(/.*)?                                                              u:object_r:secradio_vendor_data_file:s0
+/(vendor|system/vendor)/bin/secril_config_svc                                            u:object_r:rild_exec:s0
+/(vendor|system/vendor)/bin/btcoex_cont_config                                           u:object_r:wcnss_service_exec:s0

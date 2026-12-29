@@ -1,2 +1,4 @@
 r_dir_file(hal_audio_default, sysfs)
-dontaudit hal_audio_default radio_prop:file read;
+allow hal_audio_default mnt_vendor_file:dir search;
+get_prop(hal_audio_default, vendor_sec_ril_prop)
+dontaudit hal_audio_default { default_prop radio_prop }:file r_file_perms;

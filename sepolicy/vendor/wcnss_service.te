@@ -7,3 +7,5 @@ allow wcnss_service vendor_shell_exec:file rx_file_perms;
 
 set_prop(wcnss_service, vendor_wifi_prop);
 r_dir_file(wcnss_service, sysfs)
+dontaudit wcnss_service { default_prop system_prop }:file r_file_perms;
+dontaudit wcnss_service wifi_data_file:dir search;

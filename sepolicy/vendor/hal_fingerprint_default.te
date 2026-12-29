@@ -19,3 +19,4 @@ allow hal_fingerprint_default vendor_fingerprint_data_file:file create_file_perm
 # Silence harmless vendor probes
 dontaudit hal_fingerprint_default default_prop:file r_file_perms;
 dontaudit hal_fingerprint_default property_socket:sock_file write;
+dontaudit hal_fingerprint_default vendor_default_prop:property_service set;

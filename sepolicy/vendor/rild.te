@@ -1,1 +1,13 @@
 allow rild proc_net:file rw_file_perms;
+allow rild mnt_vendor_file:dir search;
+allow rild efs_file:dir search;
+r_dir_file(rild, app_efs_file)
+r_dir_file(rild, imei_efs_file)
+allow rild secradio_vendor_data_file:dir create_dir_perms;
+allow rild secradio_vendor_data_file:file create_file_perms;
+set_prop(rild, vendor_sec_ril_prop)
+
+dontaudit rild { default_prop system_prop }:file r_file_perms;
+dontaudit rild default_prop:property_service set;
+dontaudit rild tun_device:chr_file rw_file_perms;
+dontaudit rild self:tun_socket create;
