@@ -1,0 +1,5 @@
+# Custom a11q ZRAM / VM tuning for 3 GB RAM + eMMC
+on property:sys.boot_completed=1
+    write /proc/sys/vm/page-cluster 0
+    write /proc/sys/vm/swappiness 60
+    write /proc/sys/vm/vfs_cache_pressure 50

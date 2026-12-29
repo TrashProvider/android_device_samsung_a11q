@@ -71,7 +71,9 @@
     <!-- Whether the display cutout region of the main built-in display should be forced to
          black in software (to avoid aliasing or emulate a cutout that is not physically existent).
          -->
-     <bool name="config_fillMainBuiltInDisplayCutout">true</bool>
+     <string name="config_mainBuiltInDisplayCutout" translatable="false">M 0,0 H 52 V 38 H 0 Z @dp @left</string>
+     <string name="config_mainBuiltInDisplayCutoutRectApproximation" translatable="false">M 0,0 H 52 V 38 H 0 Z @dp @left</string>
+     <bool name="config_fillMainBuiltInDisplayCutout">false</bool>
 
     <!-- Whether Hearing Aid profile is supported -->
      <bool name="config_hearing_aid_profile_supported">false</bool>

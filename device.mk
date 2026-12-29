@@ -52,6 +52,7 @@ PRODUCT_PACKAGES += \
     fstab.qcom \
     zram.fstab \
     samsung_wifi.rc \
+    init.a11q_tune.rc \
 	init.hq.common.rc \
 	init.hq.shipping.rc \
     init.qcom.rc \
