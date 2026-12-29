@@ -1,1 +1,2 @@
 allow vendor_per_mgr self:capability net_raw;
+r_dir_file(vendor_per_mgr, sysfs)

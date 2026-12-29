@@ -32,3 +32,8 @@ type wifi_efs_file, file_type, mlstrustedobject;
 
 # Persist
 type persist_wifi_file, file_type;
+
+# Fingerprint & Touchscreen (a11q / kernel 4.19)
+type vendor_fingerprint_data_file, file_type, data_file_type;
+type sysfs_fingerprint, fs_type, sysfs_type;
+type sysfs_sec_tsp, fs_type, sysfs_type;

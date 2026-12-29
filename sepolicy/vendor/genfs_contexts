@@ -16,3 +16,7 @@ genfscon sysfs /devices/platform/soc/soc:qcom,mdss_wb_panel/extcon														
 genfscon sysfs /devices/virtual/input/input3/capsense_top		u:object_r:sysfs_sensors:s0
 genfscon sysfs /devices/virtual/input/input4/capsense_bottom	u:object_r:sysfs_sensors:s0
 genfscon sysfs /devices/virtual/usb_notify/usb_control/disable	u:object_r:sysfs_usb:s0
+
+# Touchscreen DT2W & Fingerprint sysfs (kernel 4.19)
+genfscon sysfs /devices/virtual/sec/tsp                         u:object_r:sysfs_sec_tsp:s0
+genfscon sysfs /devices/virtual/fingerprint                     u:object_r:sysfs_fingerprint:s0

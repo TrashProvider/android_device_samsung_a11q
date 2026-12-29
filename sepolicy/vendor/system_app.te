@@ -1,3 +1,7 @@
 dontaudit system_app system_suspend_control_service:service_manager find;
 
 r_dir_file(system_app, sysfs_zram);
+
+# DT2W /sys/class/sec/tsp/cmd
+allow system_app sysfs_sec_tsp:dir r_dir_perms;
+allow system_app sysfs_sec_tsp:file rw_file_perms;

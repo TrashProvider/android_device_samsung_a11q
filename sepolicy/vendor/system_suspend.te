@@ -1,0 +1,7 @@
+# Kernel 4.19 wakeup stats (coredomain neverallow forbids generic sysfs:file)
+allow system_suspend_server sysfs:dir r_dir_perms;
+allow system_suspend_server sysfs:lnk_file r_file_perms;
+r_dir_file(system_suspend_server, sysfs_battery_supply)
+r_dir_file(system_suspend_server, sysfs_rtc)
+r_dir_file(system_suspend_server, sysfs_usb_supply)
+dontaudit system_suspend_server sysfs:file r_file_perms;
