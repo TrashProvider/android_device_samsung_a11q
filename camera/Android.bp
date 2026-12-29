@@ -1,0 +1,22 @@
+cc_library_shared {
+    name: "camera.msm8953.a11q",
+    stem: "camera.msm8953",
+    relative_install_path: "hw",
+    vendor: true,
+    compile_multilib: "32",
+    srcs: ["camera_wrapper.c"],
+    shared_libs: [
+        "libcamera_metadata",
+        "libdl",
+        "liblog",
+    ],
+    header_libs: [
+        "libhardware_headers",
+        "libsystem_headers",
+    ],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+}

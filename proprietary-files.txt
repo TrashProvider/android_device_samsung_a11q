@@ -372,7 +372,7 @@ vendor/lib/vendor.qti.hardware.cvp@1.0.so
 vendor/lib64/vendor.qti.hardware.cvp@1.0.so
 
 # Camera
-vendor/lib/hw/camera.msm8953.so
+vendor/lib/camera.msm8953.real.so
 vendor/lib/libOpenCv.camera.samsung.so
 vendor/lib/libbase64.so
 vendor/lib/libcapiv2svacnn.so
@@ -402,14 +402,6 @@ vendor/lib64/libcapiv2svacnn.so
 vendor/lib64/libcapiv2vop.so
 vendor/lib64/libseemore.so
 vendor/lib64/libvideoutils.so
-
-# Camera-provider
-vendor/lib/hw/android.hardware.camera.provider@2.4-impl.so
-vendor/lib/android.hardware.camera.provider@2.4-external.so
-vendor/lib/android.hardware.camera.provider@2.4-legacy.so
-vendor/lib64/hw/android.hardware.camera.provider@2.4-impl.so
-vendor/lib64/android.hardware.camera.provider@2.4-external.so
-vendor/lib64/android.hardware.camera.provider@2.4-legacy.so
 
 # Camera-Dualcali
 vendor/lib/dualcali_golden.bin
@@ -2744,7 +2736,6 @@ system_ext/framework/izat.xt.srv.jar
 vendor/bin/hw/android.hardware.gnss@2.1-service-qti
 vendor/bin/loc_launcher
 vendor/bin/lowi-server
-vendor/bin/mlid
 vendor/bin/ssgqmigd
 vendor/bin/xtra-daemon
 vendor/bin/xtwifi-client
@@ -2770,6 +2761,7 @@ vendor/lib64/libcacertclient.so
 vendor/lib64/libcdfw.so
 vendor/lib64/libcdfw_remote_api.so
 vendor/lib64/libdataitems.so
+vendor/lib/libfloatingfeature.so
 vendor/lib64/libfloatingfeature.so
 vendor/lib64/libgarden.so
 vendor/lib64/libgdtap.so
@@ -2790,6 +2782,7 @@ vendor/lib64/liblowi_client.so
 vendor/lib64/liblowi_wifihal.so
 vendor/lib64/libpdmapper.so
 vendor/lib64/libqcc_file_agent.so
+vendor/lib/libsecnativefeature.so
 vendor/lib64/libsecnativefeature.so
 vendor/lib64/libsemnativecarrierfeature.so
 vendor/lib64/libsynergy_loc_api.so
@@ -2942,7 +2935,6 @@ vendor/lib64/vendor.qti.power.pasrmanager@1.0.so
 
 # Perf
 vendor/bin/hw/vendor.qti.hardware.perf@2.2-service
-vendor/bin/msm_irqbalance
 vendor/etc/init/vendor.qti.hardware.perf@2.2-service.rc
 vendor/etc/perf/commonresourceconfigs.xml
 vendor/etc/perf/perfboostsconfig.xml
@@ -3053,7 +3045,6 @@ vendor/lib64/hw/activity_recognition.msm8953.so
 vendor/lib64/libsensor1.so
 vendor/lib64/libsensor_reg.so
 vendor/lib64/sensor_calibrate.so
-vendor/lib64/sensors.ssc.so
 
 # Soter
 system_ext/framework/vendor.qti.hardware.soter-V1.0-java.jar

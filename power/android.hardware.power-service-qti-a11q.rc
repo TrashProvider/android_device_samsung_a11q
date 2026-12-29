@@ -1,5 +1,10 @@
-on init
-    chown system system /sys/class/sec/tsp/input/enabled
+on boot
+    chown system system /sys/class/sec/tsp/cmd
+    chmod 0660 /sys/class/sec/tsp/cmd
+
+on post-fs-data
+    chown system system /sys/class/sec/tsp/cmd
+    chmod 0660 /sys/class/sec/tsp/cmd
 
 service vendor.power /vendor/bin/hw/android.hardware.power-service-qti-a11q
     class hal
